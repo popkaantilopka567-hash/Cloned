@@ -6,6 +6,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -192,7 +193,7 @@ public class CloneEntity extends PathfinderMob {
 				if (!(m instanceof Enemy) || !m.isAlive() || m == this) {
 					continue;
 				}
-				if (m instanceof Creeper || m.getType() == EntityType.ENDERMAN) {
+				if (m instanceof Creeper || BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getPath().equals("enderman")) {
 					continue;
 				}
 				boolean neutral = m instanceof NeutralMob || m instanceof AbstractPiglin;
