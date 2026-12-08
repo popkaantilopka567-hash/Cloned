@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "cloned",
+	"version": "${version}",
+	"name": "Cloned",
+	"description": "Выживай вместе со своим клоном: у него твой скин, но в инверсии. Он повторяет твои слова в субтитрах и помогает выживать.",
+	"authors": [
+		"Cloned"
+	],
+	"license": "MIT",
+	"icon": "assets/cloned/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.cloned.ClonedMod"
+		],
+		"client": [
+			"com.cloned.client.ClonedClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
