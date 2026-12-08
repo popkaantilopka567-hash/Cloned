@@ -32,7 +32,6 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -193,7 +192,7 @@ public class CloneEntity extends PathfinderMob {
 				if (!(m instanceof Enemy) || !m.isAlive() || m == this) {
 					continue;
 				}
-				if (m instanceof Creeper || m instanceof EnderMan) {
+				if (m instanceof Creeper || m.getType() == EntityType.ENDERMAN) {
 					continue;
 				}
 				boolean neutral = m instanceof NeutralMob || m instanceof AbstractPiglin;
@@ -224,7 +223,8 @@ public class CloneEntity extends PathfinderMob {
 		for (ItemStack s : this.carried) {
 			owner.getInventory().add(s);
 			if (!s.isEmpty()) {
-				owner.drop(s, false);
+				owner.level().addFreshEntity(
+					new ItemEntity(owner.level(), owner.getX(), owner.getY(), owner.getZ(), s.copy()));
 			}
 		}
 		this.carried.clear();
@@ -237,8 +237,8 @@ public class CloneEntity extends PathfinderMob {
 		if (!this.level().isClientSide() && player.getUUID().toString().equals(getOwnerString())) {
 			this.stay = !this.stay;
 			this.getNavigation().stop();
-			player.displayClientMessage(
-				Component.literal(this.stay ? "Клон ждёт на месте" : "Клон идёт за тобой"), true);
+			player.sendSystemMessage(
+				Component.literal(this.stay ? "Клон ждёт на месте" : "Клон идёт за тобой"));
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -483,7 +483,6 @@ public class CloneEntity extends PathfinderMob {
 			Vec3 c = Vec3.atCenterOf(this.target);
 			if (distanceToSqr(c) < 12.0) {
 				getLookControl().setLookAt(c.x, c.y, c.z);
-				swing(InteractionHand.MAIN_HAND);
 				level().destroyBlock(this.target, true, CloneEntity.this);
 				collectCenter = c;
 				collectUntil = tickCount + 160;
